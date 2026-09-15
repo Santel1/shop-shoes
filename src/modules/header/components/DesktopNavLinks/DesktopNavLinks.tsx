@@ -139,7 +139,11 @@ export default function DesktopNavLinks({
         </li>
 
         <li className={s.navListItem}>
-          <CartBtn className={s.cartIcon} onClick={() => setIsCartOpen(true)} />
+          <CartBtn
+            isNotHome={isNotHome}
+            // countClassName={s.cartCount}
+            onClick={() => setIsCartOpen(true)}
+          />
         </li>
       </ul>
     </nav>

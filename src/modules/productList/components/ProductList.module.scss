@@ -3,20 +3,26 @@
 @use "@/shared/styles/mixins" as mixins;
 
 .catalogList {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
+  display: grid;
+  // 1. По умолчанию (мобилки): делаем 2 колонки (или 1, если хочешь крупные карточки)
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px; // На мобилках отступы меньше, чтобы не жрать место
+
+  // 2. Планшеты (от 768px): перестраиваем в 3 колонки
+  @include mixins.media(tablet) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+
+  // 3. Ноутбуки и ПК (от 1024px): делаем 4 колонки
+  @include mixins.media(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+  }
+
   .catalogItem {
-    background-color: colors.$bg-white-color;
-    border-radius: effects.$radius-lg;
-    padding: 20px;
-    width: 300px;
-    box-shadow: effects.$shadow-card;
-    @include mixins.transition(transform);
-    &:focus-visible,
-    &:hover {
-      transform: translateY(-5px);
-    }
+    // Убираем жесткий max-width!
+    // Теперь карточка будет идеально адаптироваться под размер колонки.
+    width: 100%;
   }
 }

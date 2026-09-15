@@ -7,6 +7,7 @@
   display: flex;
   flex-direction: column;
   min-width: 150px;
+  justify-content: space-between;
   .filterLabel {
     margin-bottom: 5px;
     font-size: typography.$font-size-sm;
@@ -44,10 +45,6 @@
       clip: rect(0 0 0 0);
       clip-path: inset(50%);
       white-space: nowrap;
-    }
-
-    &:has(input:focus-visible) .radioBullet {
-      box-shadow: effects.$shadow-focus;
     }
   }
 

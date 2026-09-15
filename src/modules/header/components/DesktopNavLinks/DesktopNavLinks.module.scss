@@ -83,10 +83,15 @@
       @include mixins.transition(fill);
     }
 
-    .cartIcon {
-      @include mixins.transition(stroke);
-      stroke: var(--nav-color, colors.$white-color);
-    }
+    // .cartIcon {
+    //   @include mixins.transition(stroke);
+    //   stroke: var(--nav-color, colors.$white-color);
+    // }
+
+    // .cartCount {
+    //   @include mixins.transition(color);
+    //   color: var(--nav-color, colors.$white-color);
+    // }
 
     &:hover,
     &.isScrolled,
@@ -106,7 +111,9 @@
       .cartIcon {
         stroke: colors.$black-color;
       }
-
+      .cartCount {
+        color: colors.$black-color;
+      }
       .link:hover {
         color: colors.$pink-color;
       }
@@ -119,9 +126,12 @@
         fill: colors.$pink-color;
       }
 
-      .cartIcon:hover {
-        stroke: colors.$pink-color;
-      }
+      // .cartIcon:hover {
+      //   stroke: colors.$pink-color;
+      //   & .cartCount:hover {
+      //     color: colors.$pink-color;
+      //   }
+      // }
     }
 
     .navListItem:hover > .link {

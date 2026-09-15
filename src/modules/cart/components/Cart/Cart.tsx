@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
 import { useCart } from "@/context/CartContext";
+import { useParams } from "next/navigation";
 import s from "./Cart.module.scss";
 import Icon from "@/shared/components/Icon/Icon";
 
@@ -12,6 +13,9 @@ interface CartProps {
 
 export default function Cart({ isOpen, setIsOpen }: CartProps) {
   const { cart, removeFromCart, updateQuantity } = useCart();
+  const params = useParams<{ locale: string }>();
+  const locale = params?.locale ?? "en";
+  const currentLocale = locale || "en";
 
   const totalPrice = cart.items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -101,6 +105,7 @@ export default function Cart({ isOpen, setIsOpen }: CartProps) {
                             onClick={() =>
                               updateQuantity(cartId, item.quantity - 1)
                             }
+                            disabled={item.quantity <= 1}
                           >
                             -
                           </button>
@@ -140,10 +145,18 @@ export default function Cart({ isOpen, setIsOpen }: CartProps) {
               </div>
               <p className={s.cartMessage}>Ready to complete your purchase?</p>
               <div className={s.cartActions}>
-                <Link href="/en/cart" className={s.cartLink}>
+                <Link
+                  href={`/${currentLocale}/cart`}
+                  className={s.cartLink}
+                  onClick={() => setIsOpen(false)}
+                >
                   Go to cart
                 </Link>
-                <Link href="/en/checkout" className={s.cartLink}>
+                <Link
+                  href={`/${currentLocale}/checkout`}
+                  className={s.cartLink}
+                  onClick={() => setIsOpen(false)}
+                >
                   Checkout
                 </Link>
               </div>

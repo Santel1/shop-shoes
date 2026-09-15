@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 
-import { MenuItem } from "@/types/cart";
+import { MenuItem } from "@/types/navigation";
 import s from "./MobileMenu.module.scss";
 import Icon from "@/shared/components/Icon/Icon";
 

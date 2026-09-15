@@ -1,6 +1,7 @@
 @use "@/shared/styles/colors" as colors;
 @use "@/shared/styles/typography" as typography;
 @use "@/shared/styles/effects" as effects;
+@use "@/shared/styles/mixins" as mixins;
 
 .image {
   width: 100%;
@@ -8,6 +9,10 @@
   margin-bottom: 8px;
   object-fit: cover;
   border-radius: effects.$radius-lg;
+  @include mixins.transition(box-shadow);
+  &:hover {
+    box-shadow: effects.$shadow-image;
+  }
 }
 
 .colors {
@@ -39,6 +44,10 @@
   font-size: typography.$font-size-md;
   font-weight: typography.$font-weight-semibold;
   margin-bottom: 8px;
+  @include mixins.transition(color);
+  &:hover {
+    color: colors.$pink-color;
+  }
 }
 
 .price {

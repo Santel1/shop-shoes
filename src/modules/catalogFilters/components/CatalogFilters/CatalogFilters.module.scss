@@ -24,6 +24,7 @@
   border: 0;
   background: transparent;
   font-weight: typography.$font-weight-semibold;
+  color: colors.$default-text-color;
   cursor: pointer;
 }
 .mobileCount {
@@ -51,7 +52,6 @@
 .desktopControls {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
   gap: 16px;
 }
 .activeFilters {
@@ -71,6 +71,7 @@
   border: none;
   background: none;
   cursor: pointer;
+  color: colors.$default-text-color;
   .chipIcon {
     width: 12px;
     height: 12px;
@@ -123,6 +124,11 @@
   background: none;
   font-size: 24px;
   cursor: pointer;
+  .iconClose {
+    width: 32px;
+    height: 32px;
+    fill: colors.$black-color;
+  }
 }
 .drawerBody {
   display: flex;
@@ -165,6 +171,7 @@
   background: colors.$white-color;
   font-size: typography.$font-size-xs;
   cursor: pointer;
+  color: colors.$default-text-color;
 }
 .sizeButton.selected {
   border-color: colors.$black-color;

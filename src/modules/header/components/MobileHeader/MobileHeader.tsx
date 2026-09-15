@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
-import { MenuItem } from "@/types/cart";
+import { MenuItem } from "@/types/navigation";
 import {
   getCatalogItems,
   getCampaignsItems,
@@ -58,7 +58,7 @@ export default function MobileHeader({
     { id: "info", text: "Info", href: `/${locale}/info` },
     { id: "about", text: "About", href: `/${locale}/about` },
     { id: "user", text: "User", href: `/${locale}/user` },
-    { id: "basket", text: "Basket", href: `/${locale}/basket` },
+    { id: "basket", text: "Cart", href: `/${locale}/cart` },
   ];
 
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function MobileHeader({
         >
           <Icon iconName="icon-logo" className={s.logo} />
         </Link>
-        <CartBtn className={s.cartIcon} onClick={() => setIsCartOpen(true)} />
+        <CartBtn isNotHome={isNotHome} onClick={() => setIsCartOpen(true)} />
       </div>
       <MobileMenu
         data={mobileMenuData}

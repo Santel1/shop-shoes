@@ -143,6 +143,10 @@
   font-size: typography.rem(20px);
   border: none;
   cursor: pointer;
+  &:disabled {
+    color: colors.$border-medium-color;
+    cursor: not-allowed;
+  }
 }
 // .cartItemQuantity {
 // }

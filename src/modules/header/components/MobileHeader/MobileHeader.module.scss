@@ -36,11 +36,6 @@
     fill: colors.$white-text-color;
   }
 
-  .cartIcon {
-    @include mixins.transition(stroke);
-    stroke: colors.$white-text-color;
-  }
-
   &.isScrolled {
     .logo {
       fill: colors.$black-color;
@@ -72,9 +67,6 @@
     .mobileMenuClose {
       fill: colors.$black-color;
     }
-    .cartIcon {
-      stroke: colors.$black-color;
-    }
   }
 
   &:hover {
@@ -89,9 +81,6 @@
     }
     .mobileMenuClose {
       fill: colors.$black-color;
-    }
-    .cartIcon {
-      stroke: colors.$black-color;
     }
   }
 
@@ -108,9 +97,6 @@
     }
     .mobileMenuClose {
       fill: colors.$black-color;
-    }
-    .cartIcon {
-      stroke: colors.$black-color;
     }
     position: relative;
     @include mixins.z-index(mobile-header);

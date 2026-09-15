@@ -32,5 +32,6 @@
   background-color: colors.$bg-white-color;
   box-shadow: effects.$shadow-soft;
   backdrop-filter: blur(10px);
+  --nav-color: #{colors.$black-color};
   @include mixins.transition(background-color, box-shadow);
 }

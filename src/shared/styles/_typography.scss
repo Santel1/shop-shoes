@@ -28,11 +28,11 @@ $line-height-h3: 36px;
 $line-height-body: 24px;
 
 @function rem($value) {
-  @if unitless($value) {
+  @if math.is-unitless($value) {
     @return math.div($value, $base-font-size) * 1rem;
   }
 
-  @if unit($value) == "px" {
+  @if math.unit($value) == "px" {
     @return math.div($value, $base-font-size) * 1rem;
   }
 

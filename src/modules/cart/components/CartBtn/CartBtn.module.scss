@@ -11,24 +11,44 @@
   background-color: transparent;
   border: none;
   cursor: pointer;
+
+  .cartIcon {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    fill: transparent;
+    stroke: var(--nav-color);
+    @include mixins.transition(stroke);
+  }
+
+  .cartCount {
+    position: absolute;
+    top: calc(50% - 2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: typography.rem(12px);
+    font-weight: bold;
+    color: var(--nav-color);
+    @include mixins.transition(color);
+  }
+
+  &:hover {
+    .cartIcon {
+      stroke: colors.$pink-color;
+    }
+
+    .cartCount {
+      color: colors.$pink-color;
+    }
+  }
 }
-.cartIcon {
-  position: relative;
-  width: 32px;
-  height: 32px;
-  fill: transparent;
-  stroke: colors.$white-color;
-}
-.cartCount {
-  position: absolute;
-  top: calc(50% - 2px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: typography.rem(12px);
-  font-weight: bold;
-}
-.iconUser {
-  width: 32px;
-  height: 32px;
+
+.isNotHome {
+  .cartIcon {
+    stroke: colors.$black-color;
+  }
+  .cartCount {
+    color: colors.$black-color;
+  }
 }

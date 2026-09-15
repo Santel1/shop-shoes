@@ -163,7 +163,7 @@ export default function CatalogFilters({
               onClick={() => setIsOpen(false)}
               aria-label="Close filters"
             >
-              ×
+              <Icon className={s.iconClose} iconName="icon-cross-line" />
             </button>
           </div>
           <div className={s.drawerBody}>

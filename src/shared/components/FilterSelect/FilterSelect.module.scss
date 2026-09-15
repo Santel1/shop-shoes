@@ -45,6 +45,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: colors.$default-text-color;
 }
 
 .chevron {
@@ -52,7 +53,7 @@
   height: 14px;
   flex: 0 0 auto;
   fill: none;
-  stroke: currentColor;
+  stroke: colors.$default-text-color;
   transition: transform 0.2s ease;
 }
 
@@ -89,6 +90,7 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
+  color: colors.$default-text-color;
   @include mixins.transition(color);
 
   &:hover,

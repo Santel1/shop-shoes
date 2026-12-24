@@ -1,21 +1,20 @@
 import { useLayoutEffect } from "react";
 
-/**
- * Хук блокирует скролл body, пока isLocked === true
- */
 export const useLockBodyScroll = (isLocked: boolean) => {
   useLayoutEffect(() => {
-    const originalStyle = window.getComputedStyle(document.body).overflow;
+    if (!isLocked) return;
 
-    if (isLocked) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = originalStyle;
-    }
+    const { body, documentElement } = document;
 
-    // Очистка при размонтировании
+    const originalBodyOverflow = body.style.overflow;
+    const originalHtmlOverflow = documentElement.style.overflow;
+
+    body.style.overflow = "hidden";
+    documentElement.style.overflow = "hidden";
+
     return () => {
-      document.body.style.overflow = originalStyle;
+      body.style.overflow = originalBodyOverflow;
+      documentElement.style.overflow = originalHtmlOverflow;
     };
   }, [isLocked]);
 };

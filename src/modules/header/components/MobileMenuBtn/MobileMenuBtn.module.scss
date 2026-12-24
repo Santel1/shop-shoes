@@ -14,7 +14,7 @@
   .mobileMenuOpen {
     width: 32px;
     height: 32px;
-    stroke: colors.$white-color;
+    stroke: var(--nav-color);
   }
   .mobileMenuClose {
     width: 32px;

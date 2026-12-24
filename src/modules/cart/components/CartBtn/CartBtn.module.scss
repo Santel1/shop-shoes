@@ -3,6 +3,7 @@
 @use "@/shared/styles/typography" as typography;
 
 .cartBtn {
+  position: relative;
   display: flex;
   box-sizing: border-box;
   justify-content: center;
@@ -13,7 +14,6 @@
   cursor: pointer;
 
   .cartIcon {
-    position: relative;
     width: 32px;
     height: 32px;
     fill: transparent;
@@ -23,10 +23,9 @@
 
   .cartCount {
     position: absolute;
-    top: calc(50% - 2px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -30%);
     font-size: typography.rem(12px);
     font-weight: bold;
     color: var(--nav-color);
@@ -41,14 +40,5 @@
     .cartCount {
       color: colors.$pink-color;
     }
-  }
-}
-
-.isNotHome {
-  .cartIcon {
-    stroke: colors.$black-color;
-  }
-  .cartCount {
-    color: colors.$black-color;
   }
 }

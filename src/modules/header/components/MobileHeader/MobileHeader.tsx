@@ -13,21 +13,20 @@ import s from "./MobileHeader.module.scss";
 import Icon from "@/shared/components/Icon/Icon";
 import CartBtn from "../../../cart/components/CartBtn/CartBtn";
 import MobileMenu from "../MobileMenu/MobileMenu";
-import Cart from "../../../cart/components/Cart/Cart";
 import MobileMenuBtn from "../MobileMenuBtn/MobileMenuBtn";
 import clsx from "clsx";
+import { useLockBodyScroll } from "@/shared/hooks/useBlockScroll";
 
 interface MobileHeaderProps {
-  isScrolled: boolean;
-  isNotHome: boolean;
+  setIsCartOpen: (open: boolean) => void;
+  isCartOpen: boolean;
 }
 
 export default function MobileHeader({
-  isScrolled,
-  isNotHome,
+  setIsCartOpen,
+  isCartOpen,
 }: MobileHeaderProps) {
   const { locale } = useParams() as { locale: string };
-  const [isCartOpen, setIsCartOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const catalogSubMenu = getCatalogItems(locale).map((item, index) => ({
@@ -58,8 +57,10 @@ export default function MobileHeader({
     { id: "info", text: "Info", href: `/${locale}/info` },
     { id: "about", text: "About", href: `/${locale}/about` },
     { id: "user", text: "User", href: `/${locale}/user` },
-    { id: "basket", text: "Cart", href: `/${locale}/cart` },
+    { id: "cart", text: "Cart", href: `/${locale}/cart` },
   ];
+
+  useLockBodyScroll(isMenuOpen);
 
   useEffect(() => {
     const handleResize = () => {
@@ -68,35 +69,23 @@ export default function MobileHeader({
       }
     };
     handleResize();
+    if (isCartOpen) {
+      setIsMenuOpen(false);
+    }
 
     window.addEventListener("resize", handleResize);
 
-    if (isMenuOpen || isCartOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-
     return () => {
-      document.body.style.overflow = "";
       window.removeEventListener("resize", handleResize);
     };
-  }, [isMenuOpen, isCartOpen, setIsMenuOpen]);
+  }, [setIsMenuOpen, isCartOpen, isMenuOpen]);
 
   return (
     <>
-      <div
-        className={clsx(
-          s.mobileNavWrapper,
-          isScrolled && s.isScrolled,
-          isNotHome && s.isNotHome,
-          isMenuOpen && s.menuOpen,
-        )}
-      >
+      <div className={clsx(s.mobileNavWrapper)}>
         <MobileMenuBtn
           visible={isMenuOpen}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className={isMenuOpen ? s.mobileMenuClose : s.menuIcon}
         />
         <Link
           href={`/${locale}/`}
@@ -109,14 +98,13 @@ export default function MobileHeader({
         >
           <Icon iconName="icon-logo" className={s.logo} />
         </Link>
-        <CartBtn isNotHome={isNotHome} onClick={() => setIsCartOpen(true)} />
+        <CartBtn onClick={() => setIsCartOpen(true)} />
       </div>
       <MobileMenu
         data={mobileMenuData}
         visible={isMenuOpen}
         setVisible={setIsMenuOpen}
       />
-      <Cart isOpen={isCartOpen} setIsOpen={setIsCartOpen} />
     </>
   );
 }

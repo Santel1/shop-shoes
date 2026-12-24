@@ -14,7 +14,7 @@
     width: 80px;
     height: 80px;
     align-items: center;
-    color: colors.$white-text-color;
+    color: var(--nav-color);
     @include mixins.media(laptop) {
       display: none;
     }
@@ -22,82 +22,12 @@
   .logo {
     width: 80px;
     height: 80px;
-    fill: colors.$white-text-color;
+    fill: var(--nav-color);
     @include mixins.transition(fill);
-  }
-
-  .menuIcon {
-    @include mixins.transition(stroke);
-    stroke: colors.$white-text-color;
-  }
-
-  .mobileMenuClose {
-    @include mixins.transition(fill);
-    fill: colors.$white-text-color;
-  }
-
-  &.isScrolled {
-    .logo {
-      fill: colors.$black-color;
-    }
-    .link {
-      color: colors.$black-color;
-    }
-    .menuIcon {
-      stroke: colors.$black-color;
-    }
-    .mobileMenuClose {
-      fill: colors.$black-color;
-    }
-    .cartIcon {
-      stroke: colors.$black-color;
-    }
-  }
-
-  &.isNotHome {
-    .logo {
-      fill: colors.$black-color;
-    }
-    .link {
-      color: colors.$black-color;
-    }
-    .menuIcon {
-      stroke: colors.$black-color;
-    }
-    .mobileMenuClose {
-      fill: colors.$black-color;
-    }
-  }
-
-  &:hover {
-    .logo {
-      fill: colors.$black-color;
-    }
-    .link {
-      color: colors.$black-color;
-    }
-    .menuIcon {
-      stroke: colors.$black-color;
-    }
-    .mobileMenuClose {
-      fill: colors.$black-color;
-    }
   }
 
   &.menuOpen {
-    // background-color: c.$primary-bg-color;
-    .logo {
-      fill: colors.$black-color;
-    }
-    .link {
-      color: colors.$black-color;
-    }
-    .menuIcon {
-      stroke: colors.$black-color;
-    }
-    .mobileMenuClose {
-      fill: colors.$black-color;
-    }
+    // background-color: colors.$bg-white-color;
     position: relative;
     @include mixins.z-index(mobile-header);
   }

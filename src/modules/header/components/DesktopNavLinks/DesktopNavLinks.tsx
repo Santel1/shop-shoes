@@ -17,18 +17,14 @@ import {
 
 interface DesktopNavLinksProps {
   setIsCartOpen: (open: boolean) => void;
-  isScrolled: boolean;
   className?: string;
-  isNotHome: boolean;
 }
 
 type SubMenuType = "catalog" | "campaigns" | null;
 
 export default function DesktopNavLinks({
-  isScrolled,
   setIsCartOpen,
   className,
-  isNotHome,
 }: DesktopNavLinksProps) {
   const { locale } = useParams() as { locale: string };
 
@@ -53,14 +49,7 @@ export default function DesktopNavLinks({
         : [];
 
   return (
-    <nav
-      className={clsx(
-        s.nav,
-        className,
-        isScrolled && s.isScrolled,
-        isNotHome && s.isNotHome,
-      )}
-    >
+    <nav className={clsx(s.nav, className)}>
       <div className={s.submenuArea} onMouseLeave={closeSubmenu}>
         <ul className={s.navListLeft}>
           <li
@@ -139,11 +128,7 @@ export default function DesktopNavLinks({
         </li>
 
         <li className={s.navListItem}>
-          <CartBtn
-            isNotHome={isNotHome}
-            // countClassName={s.cartCount}
-            onClick={() => setIsCartOpen(true)}
-          />
+          <CartBtn onClick={() => setIsCartOpen(true)} />
         </li>
       </ul>
     </nav>

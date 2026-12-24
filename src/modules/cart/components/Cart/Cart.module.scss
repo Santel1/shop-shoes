@@ -7,7 +7,7 @@
   display: none;
   @include mixins.media(tablet) {
     display: block;
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
@@ -49,18 +49,24 @@
     width: 475px;
   }
 }
+
 .closeBtn {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 25px;
+  right: 15px;
   background-color: transparent;
   border: none;
   font-size: typography.rem(24px);
   cursor: pointer;
+  @include mixins.media(laptop) {
+    top: 20px;
+    right: 20px;
+  }
 }
+
 .closeIcon {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
 }
 
 .cartTitle {

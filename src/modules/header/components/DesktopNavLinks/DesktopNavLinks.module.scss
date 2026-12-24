@@ -83,67 +83,16 @@
       @include mixins.transition(fill);
     }
 
-    // .cartIcon {
-    //   @include mixins.transition(stroke);
-    //   stroke: var(--nav-color, colors.$white-color);
-    // }
-
-    // .cartCount {
-    //   @include mixins.transition(color);
-    //   color: var(--nav-color, colors.$white-color);
-    // }
-
-    &:hover,
-    &.isScrolled,
-    &.isNotHome {
-      .link {
-        color: colors.$black-color;
-      }
-
-      .logoIcon {
-        fill: colors.$black-color;
-      }
-
-      .userIcon {
-        fill: colors.$black-color;
-      }
-
-      .cartIcon {
-        stroke: colors.$black-color;
-      }
-      .cartCount {
-        color: colors.$black-color;
-      }
-      .link:hover {
-        color: colors.$pink-color;
-      }
-
-      .logoLink:hover .logoIcon {
-        fill: colors.$pink-color;
-      }
-
-      .userIcon:hover {
-        fill: colors.$pink-color;
-      }
-
-      // .cartIcon:hover {
-      //   stroke: colors.$pink-color;
-      //   & .cartCount:hover {
-      //     color: colors.$pink-color;
-      //   }
-      // }
-    }
-
-    .navListItem:hover > .link {
+    .link:hover {
       color: colors.$pink-color;
     }
 
-    .navListItem:hover .userIcon {
+    .logoLink:hover .logoIcon {
       fill: colors.$pink-color;
     }
 
-    .navListItem:hover .cartIcon {
-      stroke: colors.$pink-color;
+    .userIcon:hover {
+      fill: colors.$pink-color;
     }
   }
 }
@@ -171,6 +120,17 @@
   opacity: 0;
 
   @include mixins.transition(transform, opacity);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    box-shadow: effects.$shadow-soft;
+    pointer-events: none;
+  }
 }
 
 .submenuBackdrop.isOpen {

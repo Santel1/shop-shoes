@@ -7,11 +7,11 @@ import s from "./Cart.module.scss";
 import Icon from "@/shared/components/Icon/Icon";
 
 interface CartProps {
-  isOpen: boolean;
-  setIsOpen: (open: boolean) => void;
+  isCartOpen: boolean;
+  setIsCartOpen: (open: boolean) => void;
 }
 
-export default function Cart({ isOpen, setIsOpen }: CartProps) {
+export default function Cart({ isCartOpen, setIsCartOpen }: CartProps) {
   const { cart, removeFromCart, updateQuantity } = useCart();
   const params = useParams<{ locale: string }>();
   const locale = params?.locale ?? "en";
@@ -25,13 +25,13 @@ export default function Cart({ isOpen, setIsOpen }: CartProps) {
   return (
     <>
       <div
-        className={clsx(s.overlay, isOpen && s.visible)}
-        onClick={() => setIsOpen(false)}
+        className={clsx(s.overlay, isCartOpen && s.visible)}
+        onClick={() => setIsCartOpen(false)}
       />
-      <div className={clsx(s.cartWrapper, isOpen && s.visible)}>
+      <div className={clsx(s.cartWrapper, isCartOpen && s.visible)}>
         <button
           type="button"
-          onClick={() => setIsOpen(false)}
+          onClick={() => setIsCartOpen(false)}
           className={s.closeBtn}
           aria-label="Close cart"
         >
@@ -148,14 +148,14 @@ export default function Cart({ isOpen, setIsOpen }: CartProps) {
                 <Link
                   href={`/${currentLocale}/cart`}
                   className={s.cartLink}
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => setIsCartOpen(false)}
                 >
                   Go to cart
                 </Link>
                 <Link
                   href={`/${currentLocale}/checkout`}
                   className={s.cartLink}
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => setIsCartOpen(false)}
                 >
                   Checkout
                 </Link>

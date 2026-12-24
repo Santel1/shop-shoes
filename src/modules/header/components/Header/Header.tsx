@@ -3,7 +3,7 @@ import s from "./Header.module.scss";
 
 import MobileHeader from "../MobileHeader/MobileHeader";
 import React, { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import clsx from "clsx";
 import DesktopNavLinks from "../DesktopNavLinks/DesktopNavLinks";
 import Cart from "@/modules/cart/components/Cart/Cart";
@@ -11,10 +11,10 @@ import { useLockBodyScroll } from "@/shared/hooks/useBlockScroll";
 
 export default function Header() {
   const pathname = usePathname();
+  const params = useParams<{ locale: string }>();
+  const locale = params?.locale ?? "en";
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  useLockBodyScroll(isCartOpen);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,18 +25,24 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isNotHome = pathname !== "/en";
+  useLockBodyScroll(isCartOpen);
+
+  const isNotHome = pathname !== `/${locale}`;
 
   return (
-    <header className={clsx(s.header, scrolled && s.scrolled)}>
-      <MobileHeader isScrolled={scrolled} isNotHome={isNotHome} />
-      <DesktopNavLinks
-        isScrolled={scrolled}
-        setIsCartOpen={setIsCartOpen}
-        isNotHome={isNotHome}
-      />
-      <Cart isOpen={isCartOpen} setIsOpen={setIsCartOpen} />
-    </header>
+    <>
+      <header
+        className={clsx(
+          s.header,
+          scrolled && s.scrolled,
+          isNotHome && s.notHome,
+        )}
+      >
+        <MobileHeader setIsCartOpen={setIsCartOpen} isCartOpen={isCartOpen} />
+        <DesktopNavLinks setIsCartOpen={setIsCartOpen} />
+      </header>
+      <Cart setIsCartOpen={setIsCartOpen} isCartOpen={isCartOpen} />
+    </>
   );
 }
 
